@@ -1,0 +1,186 @@
+/* src/components/Navbar.css */
+.navbar {
+  background: var(--navbar-bg);
+  padding: 8px 20px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  box-shadow: 5px 5px 5px 2px rgba(0, 0, 0, 0.5);
+  z-index: 1000; /* Ensure navbar stays on top */
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.navbar-logo {
+  color: var(--text-color);
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+}
+.nav-links {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.3s ease-in-out;
+  position: relative;
+  padding-bottom: 4px; /* Avoid overlap with underline */
+}
+
+.nav-links:active {
+  background-color: #ffd900;
+}
+
+.nav-links::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  background-color: var(--text-color); /* Use text color for the line */
+  margin: 0 auto;
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-links:hover::after {
+  width: 100%;
+}
+
+.nav-links:hover {
+  color: #ffd900;
+}
+
+.nav-links:focus {
+ color: #ffd900;
+
+}
+/* Dark Mode Button */
+.dark-mode-btn {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out;
+  margin-right: 2rem;
+}
+
+.dark-mode-btn:hover {
+  color: #f7c08a;
+}
+
+/* Responsive Menu */
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: color 0.3s ease-in-out;
+  margin-right: 30px;
+}
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+  .navbar-container {
+    padding: 8px 10px; /* Reduce padding for smaller screens */
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 80px; /* Adjust based on navbar height */
+    left: 0;
+    background-color: var(--nav-bg);
+    padding: 20px 0;
+    text-align: center;
+    opacity: 0; /* Start hidden */
+    transform: translateX(100px); /* Start slightly above */
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    pointer-events: none; /* Disable clicks when hidden */
+  }
+
+  .nav-menu.active {
+    opacity: 1; /* Fully visible */
+    transform: translateY(0); /* Move to original position */
+    pointer-events: auto; /* Enable clicks when visible */
+  }
+
+  .nav-item {
+    margin: 15px 0;
+  }
+
+  .menu-icon {
+    display: block;
+    cursor: pointer;
+  }
+
+  .dark-mode-btn {
+    margin-right: 1rem; /* Adjust margin for smaller screens */
+  }
+
+  .nav-links:hover::after {
+    width: 100%;
+  }
+}
+
+/* Dark Mode Theme */
+:root {
+  --nav-bg: #333;
+  --text-color: white;
+  --navbar-bg: linear-gradient(120deg, rgba(255, 0, 0, 1), rgba(0, 0, 255, 1));
+}
+
+.dark-mode {
+  --nav-bg: #301d1d;
+  --text-color: #ffffff;
+  --navbar-bg: linear-gradient(120deg, rgba(0, 0, 0, 0.8), rgba(7, 7, 15, 0.8)); /* Darker gradient for dark mode */
+  background-color: #111;
+  color: white;
+}
+
+/* Apply dark mode styles to navbar */
+.dark-mode .navbar {
+  background: var(--navbar-bg);
+  box-shadow: 5px 5px 5px 2px rgba(255, 255, 255, 0.1); /* Lighter shadow for dark mode */
+}
+
+/* Logo Image */
+.logo-image {
+  width: 50px; /* Adjust size */
+  height: 50px; /* Ensure the image is square */
+  border-radius: 50%; /* Make the image circular */
+  transition: opacity 0.3s ease-in-out;
+  filter: brightness(1); /* Ensure the image is always visible */
+}
+
+.logo-image:hover {
+  opacity: 0.8;
+}
+
+/* Ensure logo image is visible in dark mode */
+.dark-mode .logo-image {
+  background-color: rgb(255, 255, 255); /* White background */
+  filter: brightness(1.2); /* Slightly brighten the image in dark mode */
+}

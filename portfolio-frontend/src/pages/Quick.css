@@ -1,0 +1,149 @@
+.introduction {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  background-color: #f9f9f9;
+  padding: 20px;
+  box-sizing: border-box; /* Ensures padding is included in the element's total width/height */
+}
+
+.container {
+  max-width: 800px;
+  width: 100%; /* Ensures the container doesn't exceed the viewport width */
+  text-align: center;
+  padding: 0 20px; /* Adds padding to prevent content from touching the edges on smaller screens */
+}
+
+.intro-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #222;
+  line-height: 1.2; /* Improves readability */
+}
+
+.tagline {
+  font-size: 1.5rem;
+  color: #555;
+  margin-bottom: 20px;
+  line-height: 1.4; /* Improves readability */
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 30px;
+  line-height: 1.6; /* Improves readability */
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 1rem;
+  color: #fff;
+  background: linear-gradient(to right, #007bff 50%, #b90000 50%); /* Two-color gradient */
+  background-size: 200% 100%; /* Double width for animation */
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-position 0.2s ease-in-out, transform 0.2s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.cta-button:hover {
+  background-position: -100% 0; /* Moves gradient to the left */
+  transform: translateY(-2px);
+}
+.cta-button:active {
+  transform: translateY(0); /* Resets the hover effect when clicked */
+}
+
+/* Dark Mode */
+:root {
+  --background-dark: #121212; /* Dark mode background */
+  --text-dark: #ffffff; /* Dark mode text color */
+}
+
+.dark-mode .introduction {
+  background-color: var(--background-dark);
+}
+
+.dark-mode .intro-content h1,
+.dark-mode .tagline,
+.dark-mode .description {
+  color: var(--text-dark);
+}
+
+/* Responsive Styles */
+@media (max-width: 1200px) {
+  .intro-content h1 {
+    font-size: 2.3rem; /* Slightly reduce font size for large tablets */
+  }
+
+  .tagline {
+    font-size: 1.4rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .intro-content h1 {
+    font-size: 2.1rem; /* Further reduce font size for small tablets */
+  }
+
+  .tagline {
+    font-size: 1.3rem;
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .introduction {
+    padding: 15px; /* Reduces padding for smaller screens */
+  }
+
+  .intro-content h1 {
+    font-size: 2rem;
+  }
+
+  .tagline {
+    font-size: 1.2rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .cta-button {
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .introduction {
+    padding: 10px; /* Further reduces padding for very small screens */
+  }
+
+  .intro-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .tagline {
+    font-size: 1rem;
+  }
+
+  .description {
+    font-size: 0.85rem;
+  }
+
+  .cta-button {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+}

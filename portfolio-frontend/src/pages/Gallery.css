@@ -1,0 +1,183 @@
+:root {
+    --gallery-slider-bg: #ffffff; /* Light background */
+    --gallery-slider-dark-bg: #1a1a1a; /* Dark background */
+    --text-color: #000000; /* Light mode text color */
+    --text-dark-color: #ffffff; /* Dark mode text color */
+    --accent-color: #0e008a; /* Accent color for highlights */
+    --button-bg: rgba(0, 0, 0, 0.5); /* Button background */
+    --button-hover-bg: rgba(0, 0, 0, 0.8); /* Button hover background */
+    --slide-border: 1px solid rgba(0, 0, 0, 0.1); /* Slide border */
+    --slide-border-radius: 12px; /* Slide border radius */
+    --transition-speed: 0.3s; /* Transition speed */
+}
+
+.gallery-slider {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--gallery-slider-bg);
+    border-radius: var(--slide-border-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: background-color var(--transition-speed) ease;
+}
+
+.gallery-slider h2 {
+    color: black;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 5vw, 2rem); /* Responsive font size */
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.gallery-slider .ery {
+    color: var(--accent-color); /* Use accent color for highlighted text */
+    font-weight: 600;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0 40px; /* Add padding for buttons */
+}
+
+.slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    width: 100%;
+    gap: 15px;
+    padding-bottom: 10px; /* Space for scrollbar */
+}
+
+.slider::-webkit-scrollbar {
+    height: 8px;
+}
+
+.slider::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.slider::-webkit-scrollbar-track {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.slide {
+    flex: 0 0 calc(25% - 15px); /* Each slide takes 25% of the container width minus the gap */
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    border: var(--slide-border);
+    border-radius: var(--slide-border-radius);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+}
+@keyframes slide {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
+.slide:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.slider-button {
+    background-color: var(--button-bg);
+    border: none;
+    color: white;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 20px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.slider-button.prev {
+    left: 0;
+}
+
+.slider-button.next {
+    right: 0;
+}
+
+.slider-button:hover {
+    background-color: var(--button-hover-bg);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Dark Mode Styles */
+.dark-mode .gallery-slider {
+    background-color: var(--gallery-slider-dark-bg);
+}
+
+.dark-mode .gallery-slider h2,
+.dark-mode .ery {
+    color: var(--text-dark-color);
+}
+
+.dark-mode .slide {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .slide:hover {
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+    .slide {
+        flex: 0 0 calc(33.33% - 15px); /* 3 slides per row */
+    }
+}
+
+@media (max-width: 992px) {
+    .slide {
+        flex: 0 0 calc(50% - 15px); /* 2 slides per row */
+    }
+}
+
+@media (max-width: 768px) {
+    .slide {
+        flex: 0 0 calc(100% - 15px); /* 1 slide per row */
+    }
+
+    .slider-container {
+        padding: 0 20px; /* Reduce padding for smaller screens */
+    }
+
+    .slider-button {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-slider h2 {
+        font-size: 1.5rem; /* Smaller font size for mobile */
+    }
+
+    .slide {
+        height: 200px; /* Adjust slide height for mobile */
+    }
+}
